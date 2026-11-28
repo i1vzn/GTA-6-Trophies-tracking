@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GTA VI Trophy Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#170d1f;--card:#22152d;--line:#3a2848;--ink:#fbeff6;--mute:#b9a6c4;--pink:#ff4f9a;--orange:#ff9a3c;--teal:#3fe0d0;--plat:#9fd8ff;--gold:#f5c542;--silver:#c9cfd8;--bronze:#d08a5a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+main{max-width:880px;margin:auto;padding:0 max(4vw,14px) 48px}
+.hero{margin:0 calc(-1*max(4vw,14px));padding:clamp(28px,5vw,56px) max(4vw,14px) 28px;background:linear-gradient(180deg,#2a0f3a 0%,#5b1a4f 48%,#b8335d 78%,#ff7a3c 100%);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;left:50%;bottom:-120px;width:300px;height:300px;margin-left:-150px;border-radius:50%;background:radial-gradient(circle,#ffd27a 0%,#ff9a3c 45%,transparent 70%);opacity:.55;pointer-events:none}
+.hero>*{position:relative;z-index:1}
+h1{font:400 clamp(34px,6vw,52px)/1.05 Anton,Impact,sans-serif;margin:0;letter-spacing:.5px}
+.sub{color:#ffd9e8;margin:6px 0 18px}
+.big{font:400 clamp(64px,14vw,120px)/1 Anton,Impact,sans-serif}.big small{font-size:.38em;color:#ffd9e8}
+.bar{height:18px;border-radius:99px;background:rgba(0,0,0,.35);overflow:hidden;margin:14px 0 8px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--pink),var(--orange));border-radius:99px;transition:width .5s}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;color:#ffe7f1;font-weight:600}
+.grades{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.g{background:rgba(0,0,0,.3);border-radius:10px;padding:6px 12px;font-weight:700;white-space:nowrap}
+.g b{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.sync{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;font-size:14px;color:#ffe7f1}
+.controls{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0;display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{background:none;border:0;color:var(--mute);font:600 15px Figtree,sans-serif;padding:0 14px;min-height:40px;border-radius:9px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--pink);color:#fff}
+input[type=search],input[type=number],textarea{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;font:16px Figtree,sans-serif;padding:10px 12px}
+input[type=search]{flex:1 1 180px;min-height:46px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 18px 6px;margin:16px 0}
+h2{font:400 22px/1.1 Anton,Impact,sans-serif;letter-spacing:.4px;margin:0 0 4px;display:flex;justify-content:space-between;gap:10px}
+h2 span{font:700 15px Figtree,sans-serif;color:var(--mute);align-self:center;white-space:nowrap}
+.mini{height:5px;border-radius:9px;background:var(--line);overflow:hidden;margin:6px 0}.mini i{display:block;height:100%;background:var(--pink)}
+.row{display:flex;gap:14px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--line)}
+.ic{flex:none;width:52px;height:52px;border-radius:10px;background:#33213f;object-fit:cover;display:grid;place-content:center;color:var(--mute);font:400 22px Anton,sans-serif}
+.row:not(.done) img.ic{filter:grayscale(.85) brightness(.7)}
+.t{font-weight:700;display:block}.d{color:var(--mute);font-size:15px;display:block}
+.hiddenrow .t{color:var(--mute);font-style:italic}
+.tags{display:flex;gap:6px 12px;flex-wrap:wrap;margin-top:4px;font-size:13px}
+.date{color:var(--teal);white-space:nowrap}.rare{color:var(--mute);white-space:nowrap}
+.pill{font-weight:700;white-space:nowrap}
+.row.done .t::after{content:" ✓";color:var(--teal)}
+.med{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.med button,.btn{min-width:46px;min-height:46px;border-radius:12px;border:1px solid var(--line);background:#33213f;color:var(--ink);font:700 20px Figtree,sans-serif;cursor:pointer}
+.btn{font-size:15px;padding:0 16px;min-height:40px}
+.med input{width:84px;text-align:center;min-height:46px}
+textarea{width:100%;margin:6px 0 12px;resize:vertical}
+.empty,.err{color:var(--mute);padding:12px 0}
+.err{background:#3a1626;border:1px solid #7a2a4a;border-radius:14px;padding:14px;color:#ffd0df;margin:16px 0}
+.skel{height:64px;border-radius:12px;background:linear-gradient(90deg,#22152d,#2d1d3a,#22152d);background-size:200% 100%;animation:sh 1.2s infinite;margin:10px 0}
+@keyframes sh{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}.skel{animation:none}}
+</style></head><body>
+<main id="root"><div class="hero"><h1>GTA VI · Platinum run</h1><p class="sub">Loading your trophies from PlayStation…</p></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></main>
+<script>
+{
+// Section layout (by trophy name). Anything not listed lands in "Other"; unearned hidden trophies go to Story.
+const CATS={
+"Story":["Just Like Paradise","Paradise Lost","T**s Ass Drug Money","Trust","Vice City, Baby!","Break the Bank"],
+"Activities":["A Long Road","Cunning Stunts","Master of None","The Shootist","Top Fun","Earn Cash, Not Kudos","Baited My Tackle","Stick Fiddler","Positive Mental Attitude","Don't Touch My Deck","You WAiNKer!","One Last Thing"],
+"Side missions":["Road to Rehabilitation","This Was No Boat Accident","The Lone Rider","Strangers & Freaks","Supply & Demand","Spin On This!","Fair Game"],
+"Combat & exploration":["Hot Together","Retail Therapy","Whip It Good","Gunslinger","Catch Me If You Can","Challenging Tank","Sneakthief","Maximum Withdrawal","A Classic Blitz Play","The Goodtime State","Pest Control"],
+"Miscellaneous":["In The Beginning...","Capital Offense","Let's Go Bowling","Personal Best","Actions Speak Louder","Bad Luck, I Guess","The Truth Is Out There","Ten Pin","Dime on the Dollar","Treat Yo Self","Little Boxes","On the Spot"],
+"Platinum":["Vice Got a Price!"]};
+const ORDER=[...Object.keys(CATS),"Other"];
+const norm=s=>String(s||'').toLowerCase().replace(/[’‘`]/g,"'").replace(/…/g,'...').replace(/\s+/g,' ').trim();
+const CAT_OF=new Map();for(const[c,names]of Object.entries(CATS))for(const n of names)CAT_OF.set(norm(n),c);
+const GRADE={platinum:['Platinum','var(--plat)'],gold:['Gold','var(--gold)'],silver:['Silver','var(--silver)'],bronze:['Bronze','var(--bronze)']};
+const LKEY='gta6-tracker-local';
+const el=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let local={med:5,notes:''};try{Object.assign(local,JSON.parse(localStorage.getItem(LKEY)||'{}'))}catch(e){}
+let data=null,error=null,loading=false,filter='all',query='';
+const saveLocal=()=>{try{localStorage.setItem(LKEY,JSON.stringify(local))}catch(e){}};
+const fmtDate=s=>{const d=new Date(s);return d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})+' '+d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})};
+const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
+
+async function load(){
+  loading=true;render();
+  try{
+    const r=await fetch('/api/trophies',{cache:'no-store'});
+    const j=await r.json();
+    if(!r.ok)throw new Error(j.message||'Could not load trophies');
+    data=j;error=null;
+  }catch(e){error=e.message||String(e)}
+  loading=false;render();
+}
+
+function catFor(t){if(!t.name)return'Story';return CAT_OF.get(norm(t.name))||(t.type==='platinum'?'Platinum':'Other')}
+
+function rowHtml(t){
+  const g=GRADE[t.type]||['',''];const masked=!t.name;
+  const icon=safeUrl(t.icon)?`<img class="ic" src="${esc(t.icon)}" alt="" loading="lazy">`:`<span class="ic">?</span>`;
+  const prog=t.target&&!t.earned&&t.progress!=null?`<span class="rare">${esc(t.progress)} / ${esc(t.target)}</span>`:'';
+  return `<div class="row${t.earned?' done':''}${masked?' hiddenrow':''}">${icon}<div>
+  <span class="t">${masked?'Hidden trophy':esc(t.name)}</span>
+  <span class="d">${masked?'Spoiler-safe: details appear once you earn it.':esc(t.detail)}</span>
+  <div class="tags"><span class="pill" style="color:${g[1]}">${g[0]}</span>${t.earned&&t.earnedAt?`<span class="date">Earned ${esc(fmtDate(t.earnedAt))}</span>`:''}${prog}${t.rate?`<span class="rare">${esc(t.rate)}% of players</span>`:''}</div></div></div>`;
+}
+
+function render(){
+  const root=el('root');
+  let h;
+  if(!data){
+    h=`<div class="hero"><h1>GTA VI · Platinum run</h1><p class="sub">${loading?'Loading your trophies from PlayStation…':'Spoiler-safe tracker'}</p></div>`;
+    h+=error?`<div class="err"><strong>Couldn't sync.</strong><br>${esc(error)}<br><br><button class="btn" id="retry">Try again</button></div>`:'<div class="skel"></div><div class="skel"></div>';
+    root.innerHTML=h;const rb=el('retry');if(rb)rb.onclick=load;return;
+  }
+  const T=data.trophies,n=T.filter(t=>t.earned).length,pct=n/T.length*100;
+  const ec=data.earnedCounts||{},dc=data.definedCounts||{};
+  h=`<div class="hero"><h1>GTA VI · Platinum run</h1><p class="sub">Live from PlayStation · spoiler-safe</p>
+  <div class="big">${n}<small> / ${T.length}</small></div><div class="bar"><i id="fill"></i></div>
+  <div class="meta"><span>${T.length-n} to go</span><span>${pct.toFixed(1)}% of trophies</span>${data.psnProgress!=null?`<span>PlayStation progress ${esc(data.psnProgress)}%</span>`:''}<span>Meditation ${local.med}/18</span></div>
+  <div class="grades">${['platinum','gold','silver','bronze'].map(k=>`<span class="g"><b style="background:${GRADE[k][1]}"></b>${GRADE[k][0]} ${Number(ec[k]||0)}/${Number(dc[k]||T.filter(t=>t.type===k).length)}</span>`).join('')}</div>
+  <div class="sync"><span>Synced ${esc(fmtDate(data.fetchedAt))}</span><button class="btn" id="refresh">${loading?'Syncing…':'Refresh'}</button></div></div>`;
+  if(error)h+=`<div class="err"><strong>Last refresh failed.</strong> Showing the previous data.<br>${esc(error)}</div>`;
+  h+=`<div class="controls"><div class="seg" role="group" aria-label="Filter">${['all','todo','done'].map(f=>`<button data-f="${f}" aria-pressed="${filter===f}">${{all:'All',todo:'Remaining',done:'Earned'}[f]}</button>`).join('')}</div>
+  <input type="search" id="q" placeholder="Search trophies" value="${esc(query)}" aria-label="Search trophies"></div>`;
+  const groups={};for(const t of T)(groups[catFor(t)]||=[]).push(t);
+  let shown=0;
+  for(const c of ORDER){
+    const items=groups[c];if(!items)continue;
+    items.sort((a,b)=>(b.earned-a.earned)||(a.earned?String(b.earnedAt).localeCompare(String(a.earnedAt)):a.id-b.id));
+    const got=items.filter(t=>t.earned).length;
+    const rows=items.filter(t=>{if(filter==='todo'&&t.earned||filter==='done'&&!t.earned)return false;return!query||norm((t.name||'hidden trophy')+' '+(t.detail||'')).includes(norm(query))}).map(rowHtml).join('');
+    if(!rows)continue;shown++;
+    h+=`<section><h2>${esc(c)}<span>${got}/${items.length}</span></h2><div class="mini"><i style="width:${got/items.length*100}%"></i></div>${rows}</section>`;
+  }
+  if(!shown)h+=`<p class="empty">No trophies match.</p>`;
+  h+=`<section><h2>Meditation · Positive Mental Attitude<span>${local.med}/18</span></h2><div class="mini"><i style="width:${local.med/18*100}%"></i></div>
+  <div class="med"><button id="minus" aria-label="One fewer">−</button><input id="med" type="number" min="0" max="18" value="${local.med}" aria-label="Locations done"><button id="plus" aria-label="One more">+</button><span>of 18 locations</span></div>
+  <label for="notes" class="d">Notes · locations visited (saved in this browser)</label><textarea id="notes" rows="4" placeholder="Add locations here…">${esc(local.notes)}</textarea></section>`;
+  root.innerHTML=h;
+  requestAnimationFrame(()=>{const f=el('fill');if(f)f.style.width=pct.toFixed(1)+'%'});
+  bind();
+}
+function setMed(v){local.med=Math.max(0,Math.min(18,Math.trunc(Number(v)||0)));saveLocal();render()}
+function bind(){
+  el('refresh').onclick=()=>{if(!loading)load()};
+  document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{filter=b.dataset.f;render()});
+  const q=el('q');q.oninput=()=>{query=q.value;const p=q.selectionStart;render();const nq=el('q');nq.focus();nq.setSelectionRange(p,p)};
+  el('minus').onclick=()=>setMed(local.med-1);el('plus').onclick=()=>setMed(local.med+1);el('med').onchange=e=>setMed(e.target.value);
+  el('notes').oninput=e=>{local.notes=e.target.value;saveLocal()};
+}
+load();
+}
+</script>
+</body></html>

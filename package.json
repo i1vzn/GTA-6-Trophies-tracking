@@ -1,0 +1,11 @@
+{
+  "name": "gta6-trophy-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Spoiler-safe GTA VI trophy tracker that syncs from PSN",
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "psn-api": "2.18.1"
+  }
+}
