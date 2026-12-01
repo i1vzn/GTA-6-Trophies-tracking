@@ -1,5 +1,5 @@
 // Serverless function: signs in to PSN with your NPSSO token (kept secret on Vercel),
-// fetches your GTA VI trophies, and hides any hidden trophy you haven't earned yet.
+// fetches your GTA VI trophies, including details for hidden trophies.
 import {
   exchangeNpssoForAccessCode,
   exchangeAccessCodeForAuthTokens,
@@ -75,7 +75,7 @@ export default async function handler(req, res) {
     const trophies = (defs.trophies || []).map((d) => {
       const u = earnedById.get(d.trophyId) || {};
       const earned = !!u.earned;
-      const masked = d.trophyHidden && !earned; // spoiler guard: never send hidden details
+      const masked = false; // show all hidden trophy details
       return {
         id: d.trophyId,
         type: d.trophyType,
