@@ -6,8 +6,13 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
 main{max-width:880px;margin:auto;padding:0 max(4vw,14px) 48px}
+nav.tabs{position:sticky;top:0;z-index:10;display:flex;gap:6px;margin:0 calc(-1*max(4vw,14px));padding:10px max(4vw,14px);background:rgba(23,13,31,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.tabs a{flex:1;text-align:center;text-decoration:none;color:var(--mute);font:700 15px Figtree,sans-serif;padding:10px 8px;border-radius:12px;min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+nav.tabs a[aria-current=page]{background:var(--pink);color:#fff}
 .hero{margin:0 calc(-1*max(4vw,14px));padding:clamp(28px,5vw,56px) max(4vw,14px) 28px;background:linear-gradient(180deg,#2a0f3a 0%,#5b1a4f 48%,#b8335d 78%,#ff7a3c 100%);position:relative;overflow:hidden}
+.hero.alt{background:linear-gradient(180deg,#0f2a3a 0%,#1a4f5b 45%,#5b2a8a 78%,#b8335d 100%)}
 .hero::after{content:"";position:absolute;left:50%;bottom:-120px;width:300px;height:300px;margin-left:-150px;border-radius:50%;background:radial-gradient(circle,#ffd27a 0%,#ff9a3c 45%,transparent 70%);opacity:.55;pointer-events:none}
+.hero.alt::after{background:radial-gradient(circle,#9ff5ea 0%,#3fe0d0 45%,transparent 70%);opacity:.35}
 .hero>*{position:relative;z-index:1}
 h1{font:400 clamp(34px,6vw,52px)/1.05 Anton,Impact,sans-serif;margin:0;letter-spacing:.5px}
 .sub{color:#ffd9e8;margin:6px 0 18px}
@@ -19,13 +24,13 @@ h1{font:400 clamp(34px,6vw,52px)/1.05 Anton,Impact,sans-serif;margin:0;letter-sp
 .g{background:rgba(0,0,0,.3);border-radius:10px;padding:6px 12px;font-weight:700;white-space:nowrap}
 .g b{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
 .sync{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;font-size:14px;color:#ffe7f1}
-.controls{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0;display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.controls{position:sticky;top:65px;z-index:5;background:var(--bg);padding:12px 0;display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
 .seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px}
 .seg button{background:none;border:0;color:var(--mute);font:600 15px Figtree,sans-serif;padding:0 14px;min-height:40px;border-radius:9px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--pink);color:#fff}
 input[type=search],input[type=number],textarea{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;font:16px Figtree,sans-serif;padding:10px 12px}
 input[type=search]{flex:1 1 180px;min-height:46px}
-button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 18px 6px;margin:16px 0}
 h2{font:400 22px/1.1 Anton,Impact,sans-serif;letter-spacing:.4px;margin:0 0 4px;display:flex;justify-content:space-between;gap:10px}
 h2 span{font:700 15px Figtree,sans-serif;color:var(--mute);align-self:center;white-space:nowrap}
@@ -39,21 +44,37 @@ h2 span{font:700 15px Figtree,sans-serif;color:var(--mute);align-self:center;whi
 .date{color:var(--teal);white-space:nowrap}.rare{color:var(--mute);white-space:nowrap}
 .pill{font-weight:700;white-space:nowrap}
 .row.done .t::after{content:" ✓";color:var(--teal)}
-.med{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
-.med button,.btn{min-width:46px;min-height:46px;border-radius:12px;border:1px solid var(--line);background:#33213f;color:var(--ink);font:700 20px Figtree,sans-serif;cursor:pointer}
-.btn{font-size:15px;padding:0 16px;min-height:40px}
-.med input{width:84px;text-align:center;min-height:46px}
+/* completion tab */
+.stat{border-top:1px solid var(--line);padding:12px 0}
+.stat-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.stat .lbl{font-weight:600}
+.stat.full .lbl::after{content:" ✓";color:var(--teal)}
+.val{font-weight:700;white-space:nowrap;background:none;border:0;color:var(--ink);font:700 16px Figtree,sans-serif;cursor:pointer;padding:4px 0 4px 8px;min-height:36px}
+.val small{color:var(--mute);font-weight:600}
+.val:hover{color:var(--teal)}
+.sbar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:6px}
+.sbar i{display:block;height:100%;background:var(--pink)}
+.stat.full .sbar i{background:var(--teal)}
+.auto{font-size:12px;color:var(--teal);margin-left:6px;white-space:nowrap}
+.left{font-size:13px;color:var(--mute);margin-top:3px}
+.edit{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.edit input{width:140px;min-height:44px}
+.btn{min-height:44px;border-radius:12px;border:1px solid var(--line);background:#33213f;color:var(--ink);font:700 15px Figtree,sans-serif;padding:0 16px;cursor:pointer}
+.btn.pri{background:var(--pink);border-color:var(--pink);color:#fff}
+.step{min-width:44px;font-size:20px;padding:0}
+.overall-edit{background:rgba(0,0,0,.3);border:0;color:#fff;font:700 14px Figtree,sans-serif;border-radius:10px;padding:8px 12px;cursor:pointer;min-height:40px}
 textarea{width:100%;margin:6px 0 12px;resize:vertical}
 .empty,.err{color:var(--mute);padding:12px 0}
 .err{background:#3a1626;border:1px solid #7a2a4a;border-radius:14px;padding:14px;color:#ffd0df;margin:16px 0}
 .skel{height:64px;border-radius:12px;background:linear-gradient(90deg,#22152d,#2d1d3a,#22152d);background-size:200% 100%;animation:sh 1.2s infinite;margin:10px 0}
+.foot{font-size:13px;color:var(--mute);margin-top:18px}
 @keyframes sh{to{background-position:-200% 0}}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}.skel{animation:none}}
 </style></head><body>
-<main id="root"><div class="hero"><h1>GTA VI · Platinum run</h1><p class="sub">Loading your trophies from PlayStation…</p></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></main>
+<main id="root"><nav class="tabs"><a href="#trophies" aria-current="page">Trophies</a><a href="#completion">100% Completion</a></nav><div class="hero"><h1>GTA VI · Platinum run</h1><p class="sub">Loading…</p></div><div class="skel"></div><div class="skel"></div></main>
 <script>
 {
-// Section layout (by trophy name). Anything not listed lands in "Other"; unearned hidden trophies go to Story.
+// ---------- shared ----------
 const CATS={
 "Story":["Just Like Paradise","Paradise Lost","T**s Ass Drug Money","Trust","Vice City, Baby!","Break the Bank"],
 "Activities":["A Long Road","Cunning Stunts","Master of None","The Shootist","Top Fun","Earn Cash, Not Kudos","Baited My Tackle","Stick Fiddler","Positive Mental Attitude","Don't Touch My Deck","You WAiNKer!","One Last Thing"],
@@ -65,51 +86,61 @@ const ORDER=[...Object.keys(CATS),"Other"];
 const norm=s=>String(s||'').toLowerCase().replace(/[’‘`]/g,"'").replace(/…/g,'...').replace(/\s+/g,' ').trim();
 const CAT_OF=new Map();for(const[c,names]of Object.entries(CATS))for(const n of names)CAT_OF.set(norm(n),c);
 const GRADE={platinum:['Platinum','var(--plat)'],gold:['Gold','var(--gold)'],silver:['Silver','var(--silver)'],bronze:['Bronze','var(--bronze)']};
-const LKEY='gta6-tracker-local';
+const LKEY='gta6-tracker-local',CKEY='gta6-completion-local';
 const el=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let local={med:5,notes:''};try{Object.assign(local,JSON.parse(localStorage.getItem(LKEY)||'{}'))}catch(e){}
-let data=null,error=null,loading=false,filter='all',query='';
-const saveLocal=()=>{try{localStorage.setItem(LKEY,JSON.stringify(local))}catch(e){}};
 const fmtDate=s=>{const d=new Date(s);return d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})+' '+d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})};
+const fmtDay=s=>new Date(s+'T12:00:00').toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
 const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
+const load=(k,d)=>{try{return Object.assign(d,JSON.parse(localStorage.getItem(k)||'{}'))}catch(e){return d}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 
-async function load(){
+let local=load(LKEY,{notes:''});
+let comp=null;          // completion.json from the repo
+let edits=load(CKEY,{base:'',values:{},overall:null}); // your manual changes on this device
+let data=null,error=null,loading=false,filter='all',query='',cfilter='all',editing=null;
+const tab=()=>location.hash==='#completion'?'completion':'trophies';
+
+async function loadTrophies(){
   loading=true;render();
-  try{
-    const r=await fetch('/api/trophies',{cache:'no-store'});
-    const j=await r.json();
-    if(!r.ok)throw new Error(j.message||'Could not load trophies');
-    data=j;error=null;
-  }catch(e){error=e.message||String(e)}
+  try{const r=await fetch('/api/trophies',{cache:'no-store'});const j=await r.json();if(!r.ok)throw new Error(j.message||'Could not load trophies');data=j;error=null}
+  catch(e){error=e.message||String(e)}
   loading=false;render();
 }
+async function loadCompletion(){
+  try{const r=await fetch('/completion.json',{cache:'no-store'});comp=await r.json();
+    // a newer snapshot from the game replaces older edits made on this device
+    if(edits.base!==comp.updated){edits={base:comp.updated,values:{},overall:null};store(CKEY,edits)}
+  }catch(e){comp={updated:'',overall:0,sections:[]}}
+  render();
+}
 
+function nav(){const t=tab();return `<nav class="tabs"><a href="#trophies"${t==='trophies'?' aria-current="page"':''}>Trophies</a><a href="#completion"${t==='completion'?' aria-current="page"':''}>100% Completion</a></nav>`}
+function render(){const t=tab();el('root').innerHTML=nav()+(t==='completion'?completionHtml():trophiesHtml());(t==='completion'?bindCompletion:bindTrophies)()}
+window.addEventListener('hashchange',()=>{editing=null;render();window.scrollTo(0,0)});
+
+// ---------- trophies tab ----------
 function catFor(t){if(!t.name)return'Story';return CAT_OF.get(norm(t.name))||(t.type==='platinum'?'Platinum':'Other')}
-
 function rowHtml(t){
   const g=GRADE[t.type]||['',''];const masked=!t.name;
   const icon=safeUrl(t.icon)?`<img class="ic" src="${esc(t.icon)}" alt="" loading="lazy">`:`<span class="ic">?</span>`;
   const prog=t.target&&!t.earned&&t.progress!=null?`<span class="rare">${esc(t.progress)} / ${esc(t.target)}</span>`:'';
   return `<div class="row${t.earned?' done':''}${masked?' hiddenrow':''}">${icon}<div>
   <span class="t">${masked?'Hidden trophy':esc(t.name)}</span>
-  <span class="d">${masked?'Spoiler-safe: details appear once you earn it.':esc(t.detail)}</span>
+  <span class="d">${masked?'Details appear once you earn it.':esc(t.detail)}</span>
   <div class="tags"><span class="pill" style="color:${g[1]}">${g[0]}</span>${t.earned&&t.earnedAt?`<span class="date">Earned ${esc(fmtDate(t.earnedAt))}</span>`:''}${prog}${t.rate?`<span class="rare">${esc(t.rate)}% of players</span>`:''}</div></div></div>`;
 }
-
-function render(){
-  const root=el('root');
+function trophiesHtml(){
   let h;
   if(!data){
-    h=`<div class="hero"><h1>GTA VI · Platinum run</h1><p class="sub">${loading?'Loading your trophies from PlayStation…':'Spoiler-safe tracker'}</p></div>`;
-    h+=error?`<div class="err"><strong>Couldn't sync.</strong><br>${esc(error)}<br><br><button class="btn" id="retry">Try again</button></div>`:'<div class="skel"></div><div class="skel"></div>';
-    root.innerHTML=h;const rb=el('retry');if(rb)rb.onclick=load;return;
+    h=`<div class="hero"><h1>GTA VI · Platinum run</h1><p class="sub">${loading?'Loading your trophies from PlayStation…':'Trophy tracker'}</p></div>`;
+    return h+(error?`<div class="err"><strong>Couldn't sync.</strong><br>${esc(error)}<br><br><button class="btn" id="retry">Try again</button></div>`:'<div class="skel"></div><div class="skel"></div>');
   }
   const T=data.trophies,n=T.filter(t=>t.earned).length,pct=n/T.length*100;
   const ec=data.earnedCounts||{},dc=data.definedCounts||{};
-  h=`<div class="hero"><h1>GTA VI · Platinum run</h1><p class="sub">Live from PlayStation · spoiler-safe</p>
-  <div class="big">${n}<small> / ${T.length}</small></div><div class="bar"><i id="fill"></i></div>
-  <div class="meta"><span>${T.length-n} to go</span><span>${pct.toFixed(1)}% of trophies</span>${data.psnProgress!=null?`<span>PlayStation progress ${esc(data.psnProgress)}%</span>`:''}<span>Meditation ${local.med}/18</span></div>
+  h=`<div class="hero"><h1>GTA VI · Platinum run</h1><p class="sub">Live from PlayStation</p>
+  <div class="big">${n}<small> / ${T.length}</small></div><div class="bar"><i id="fill" data-w="${pct.toFixed(1)}"></i></div>
+  <div class="meta"><span>${T.length-n} to go</span><span>${pct.toFixed(1)}% of trophies</span>${data.psnProgress!=null?`<span>PlayStation progress ${esc(data.psnProgress)}%</span>`:''}</div>
   <div class="grades">${['platinum','gold','silver','bronze'].map(k=>`<span class="g"><b style="background:${GRADE[k][1]}"></b>${GRADE[k][0]} ${Number(ec[k]||0)}/${Number(dc[k]||T.filter(t=>t.type===k).length)}</span>`).join('')}</div>
   <div class="sync"><span>Synced ${esc(fmtDate(data.fetchedAt))}</span><button class="btn" id="refresh">${loading?'Syncing…':'Refresh'}</button></div></div>`;
   if(error)h+=`<div class="err"><strong>Last refresh failed.</strong> Showing the previous data.<br>${esc(error)}</div>`;
@@ -126,22 +157,75 @@ function render(){
     h+=`<section><h2>${esc(c)}<span>${got}/${items.length}</span></h2><div class="mini"><i style="width:${got/items.length*100}%"></i></div>${rows}</section>`;
   }
   if(!shown)h+=`<p class="empty">No trophies match.</p>`;
-  h+=`<section><h2>Meditation · Positive Mental Attitude<span>${local.med}/18</span></h2><div class="mini"><i style="width:${local.med/18*100}%"></i></div>
-  <div class="med"><button id="minus" aria-label="One fewer">−</button><input id="med" type="number" min="0" max="18" value="${local.med}" aria-label="Locations done"><button id="plus" aria-label="One more">+</button><span>of 18 locations</span></div>
-  <label for="notes" class="d">Notes · locations visited (saved in this browser)</label><textarea id="notes" rows="4" placeholder="Add locations here…">${esc(local.notes)}</textarea></section>`;
-  root.innerHTML=h;
-  requestAnimationFrame(()=>{const f=el('fill');if(f)f.style.width=pct.toFixed(1)+'%'});
-  bind();
+  return h;
 }
-function setMed(v){local.med=Math.max(0,Math.min(18,Math.trunc(Number(v)||0)));saveLocal();render()}
-function bind(){
-  el('refresh').onclick=()=>{if(!loading)load()};
-  document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{filter=b.dataset.f;render()});
-  const q=el('q');q.oninput=()=>{query=q.value;const p=q.selectionStart;render();const nq=el('q');nq.focus();nq.setSelectionRange(p,p)};
-  el('minus').onclick=()=>setMed(local.med-1);el('plus').onclick=()=>setMed(local.med+1);el('med').onchange=e=>setMed(e.target.value);
-  el('notes').oninput=e=>{local.notes=e.target.value;saveLocal()};
+function bindTrophies(){
+  const rb=el('retry');if(rb)rb.onclick=loadTrophies;
+  const f=el('fill');if(f)requestAnimationFrame(()=>f.style.width=f.dataset.w+'%');
+  const r=el('refresh');if(r)r.onclick=()=>{if(!loading)loadTrophies()};
+  document.querySelectorAll('.seg button[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;render()});
+  const q=el('q');if(q)q.oninput=()=>{query=q.value;const p=q.selectionStart;render();const nq=el('q');nq.focus();nq.setSelectionRange(p,p)};
 }
-load();
+
+// ---------- 100% completion tab ----------
+function trophyProgress(name){ // live progress from a matching progress trophy, if PSN provides it
+  if(!data||!name)return null;const t=data.trophies.find(x=>norm(x.name)===norm(name));
+  if(!t)return null;const p=Number(t.progress);return Number.isFinite(p)&&t.progress!=null?p:null;
+}
+function statValue(s){
+  const manual=s.id in edits.values?edits.values[s.id]:s.value;
+  const live=trophyProgress(s.trophy);
+  return live!=null&&live>manual?{v:Math.min(live,s.total),auto:true}:{v:manual,auto:false};
+}
+const money=n=>'$'+Math.round(n).toLocaleString('en-US');
+const show=(s,n)=>s.unit==='$'?money(n):s.unit==='%'?n.toFixed(1)+'%':String(n);
+function completionHtml(){
+  if(!comp)return `<div class="hero alt"><h1>100% Completion</h1><p class="sub">Loading…</p></div><div class="skel"></div>`;
+  const all=comp.sections.flatMap(s=>s.stats),full=all.filter(s=>statValue(s).v>=s.total).length;
+  const overall=edits.overall??comp.overall;
+  let h=`<div class="hero alt"><h1>100% Completion</h1><p class="sub">From the in-game Progress → Stats screen</p>
+  <div class="big">${Number(overall).toFixed(1)}<small>%</small></div><div class="bar"><i id="fill" data-w="${overall}"></i></div>
+  <div class="meta"><span>${full} of ${all.length} checklist items maxed</span><span>${all.length-full} left</span></div>
+  <div class="sync"><span>Game snapshot ${comp.updated?esc(fmtDay(comp.updated)):'—'}</span><button class="overall-edit" id="ov">Edit %</button></div>
+  ${editing==='__overall'?`<div class="edit"><input type="number" id="ovin" step="0.1" min="0" max="100" value="${overall}" aria-label="Overall completion percent"><button class="btn pri" id="ovsave">Save</button><button class="btn" id="cancel">Cancel</button></div>`:''}</div>
+  <div class="controls"><div class="seg" role="group" aria-label="Filter">${['all','todo','done'].map(f=>`<button data-cf="${f}" aria-pressed="${cfilter===f}">${{all:'All',todo:'Remaining',done:'Maxed'}[f]}</button>`).join('')}</div></div>`;
+  for(const sec of comp.sections){
+    const got=sec.stats.filter(s=>statValue(s).v>=s.total).length;
+    const rows=sec.stats.map(s=>{
+      const {v,auto}=statValue(s),done=v>=s.total;
+      if(cfilter==='todo'&&done||cfilter==='done'&&!done)return'';
+      const pct=Math.min(100,v/s.total*100),rem=s.total-v;
+      const valTxt=s.unit==='%'?`${show(s,v)}`:`${show(s,v)} <small>/ ${show(s,s.total)}</small>`;
+      return `<div class="stat${done?' full':''}"><div class="stat-top"><span class="lbl">${esc(s.label)}${auto?'<span class="auto">auto · trophy</span>':''}</span>
+      <button class="val" data-edit="${esc(s.id)}" aria-label="Edit ${esc(s.label)}">${valTxt}</button></div>
+      <div class="sbar"><i style="width:${pct}%"></i></div>${!done?`<div class="left">${show(s,rem)} to go</div>`:''}
+      ${editing===s.id?`<div class="edit">${s.unit?'':`<button class="btn step" data-step="-1">−</button>`}<input type="number" id="ein" min="0" max="${s.total}" value="${v}" aria-label="${esc(s.label)}">${s.unit?'':`<button class="btn step" data-step="1">+</button>`}<button class="btn pri" id="esave">Save</button><button class="btn" id="cancel">Cancel</button></div>`:''}</div>`;
+    }).join('');
+    if(!rows)continue;
+    h+=`<section><h2>${esc(sec.name)}<span>${got}/${sec.stats.length} maxed</span></h2><div class="mini"><i style="width:${got/sec.stats.length*100}%"></i></div>${rows}</section>`;
+  }
+  h+=`<section><h2>Notes</h2><textarea id="notes" rows="4" placeholder="Locations, reminders… (saved in this browser)" aria-label="Notes">${esc(local.notes)}</textarea></section>
+  <p class="foot">Tap any number to update it. Edits save on this device. Stats linked to a progress trophy (marked “auto · trophy”) update from PlayStation when PSN reports that trophy's progress. Send Claude a new Stats screen recording to refresh the snapshot for every device.</p>`;
+  return h;
+}
+function bindCompletion(){
+  const f=el('fill');if(f)requestAnimationFrame(()=>f.style.width=Math.min(100,f.dataset.w)+'%');
+  document.querySelectorAll('[data-cf]').forEach(b=>b.onclick=()=>{cfilter=b.dataset.cf;render()});
+  document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{editing=editing===b.dataset.edit?null:b.dataset.edit;render();const i=el('ein');if(i){i.focus();i.select()}});
+  const c=el('cancel');if(c)c.onclick=()=>{editing=null;render()};
+  const ein=el('ein');
+  if(ein){
+    const s=comp.sections.flatMap(x=>x.stats).find(x=>x.id===editing);
+    const commit=()=>{const n=Math.max(0,Math.min(s.total,Number(ein.value)||0));edits.values[s.id]=n;store(CKEY,edits);editing=null;render()};
+    el('esave').onclick=commit;ein.onkeydown=e=>{if(e.key==='Enter')commit()};
+    document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{ein.value=Math.max(0,Math.min(s.total,(Number(ein.value)||0)+Number(b.dataset.step)))});
+  }
+  const ov=el('ov');if(ov)ov.onclick=()=>{editing=editing==='__overall'?null:'__overall';render()};
+  const ovs=el('ovsave');if(ovs)ovs.onclick=()=>{edits.overall=Math.max(0,Math.min(100,Number(el('ovin').value)||0));store(CKEY,edits);editing=null;render()};
+  const nt=el('notes');if(nt)nt.oninput=()=>{local.notes=nt.value;store(LKEY,local)};
+}
+
+loadCompletion();loadTrophies();
 }
 </script>
 </body></html>
