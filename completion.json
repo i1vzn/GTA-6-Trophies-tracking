@@ -28,7 +28,6 @@
         { "id": "waink", "label": "WAiNK locations scanned", "value": 100, "total": 100, "trophy": "You WAiNKer!" },
         { "id": "underwater", "label": "Underwater discoveries found", "value": 6, "total": 33 },
         { "id": "magazines", "label": "Magazines, books & comics found", "value": 11, "total": 30 },
-        { "id": "meditation", "label": "Meditation spots completed", "value": 15, "total": 15 },
         { "id": "flamingos", "label": "Cocaine flamingos destroyed", "value": 5, "total": 100 },
         { "id": "playlists", "label": "Unique playlists completed", "value": 0, "total": 2 },
         { "id": "styles", "label": "Discovered styles", "value": 8, "total": 70 },
